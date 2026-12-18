@@ -1,0 +1,53 @@
+<resources>
+    <style name="Theme.AIVLC" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/mint</item>
+        <item name="colorOnPrimary">#062018</item>
+        <item name="colorSecondary">@color/mint_dim</item>
+        <item name="colorSurface">@color/navy_panel</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/navy_card</item>
+        <item name="android:statusBarColor">@color/navy_deep</item>
+        <item name="android:navigationBarColor">@color/navy_deep</item>
+        <item name="android:windowBackground">@color/navy_deep</item>
+        <item name="colorPrimaryContainer">@color/navy_card</item>
+        <item name="colorOnPrimaryContainer">@color/mint</item>
+        <item name="colorOutline">@color/divider</item>
+        <item name="materialAlertDialogTheme">@style/Theme.AIVLC.Dialog</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.AIVLC.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/navy_panel</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.AIVLC.Dialog</item>
+    </style>
+
+    <style name="Shape.AIVLC.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">22dp</item>
+    </style>
+
+    <style name="Theme.AIVLC.Splash" parent="Theme.AIVLC">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="Theme.AIVLC.Chat" parent="Theme.AIVLC">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="PlayerButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textSize">11sp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="backgroundTint">@color/navy_card</item>
+        <item name="android:textColor">@color/mint</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+AI VLC - source fixes included
+1. Playlists.kt: Channel.id is String? = null.
+2. MainActivity.kt:336: showDashboard(true) for HOME.
+3. MainActivity.kt:280: Channel(name, url, "", lastRef, null, null, 0, null, lastUa) - 9 args.
+4. MainActivity.kt:1639: parser call with 9 args, nullable id/logo.
+5. UpdateChecker.kt: (info.signatures ?: emptyArray()).map { ... }
+6. AudioService.kt: builder.setStyle(Notification.MediaStyle()...).
+7. MainActivity.kt: AlertDialog.Builder instead of MaterialAlertDialogBuilder.
+8. UpdateChecker.check(context) reads version from PackageManager.

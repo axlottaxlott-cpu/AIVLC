@@ -1,0 +1,15 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+release.keystore
+*.iml
+.idea/
+work/gradle-home/
+work/
+outputs/
+node_modules/
+work/release-project/android/**/build/

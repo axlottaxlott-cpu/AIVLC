@@ -1,0 +1,13 @@
+<resources>
+    <color name="icon_bg">#0A1420</color>
+    <color name="navy_deep">#0B1220</color>
+    <color name="navy_panel">#111C2E</color>
+    <color name="navy_card">#16233A</color>
+    <color name="mint">#4EF0C0</color>
+    <color name="mint_dim">#2BB894</color>
+    <color name="text_primary">#EAF2F8</color>
+    <color name="text_muted">#8FA3B8</color>
+    <color name="divider">#1E2E46</color>
+    <color name="electric_blue">#3AA0FF</color>
+    <color name="live_red">#FF4D5E</color>
+</resources>

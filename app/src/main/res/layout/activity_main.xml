@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/navy_deep">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.videolan.libvlc.util.VLCVideoLayout
+            android:id="@+id/videoLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/debugOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:background="#CC000000"
+            android:padding="6dp"
+            android:textColor="@color/mint"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:visibility="gone"
+            android:text="RETRY 0/3 | IDLE" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:orientation="horizontal"
+            android:layout_margin="6dp"
+            android:alpha="0.8">
+
+            <Button android:id="@+id/overlayMenu" style="@style/PlayerButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hide" />
+        </LinearLayout>
+    
+        <LinearLayout
+            android:id="@+id/dashboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@color/navy_deep"
+            android:paddingHorizontal="10dp"
+            android:paddingTop="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI VLC"
+                android:textColor="@color/mint"
+                android:textSize="24sp"
+                android:letterSpacing="0.08"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="Live TV, free channels, everywhere"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/homeSearch"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/tile_bg"
+                android:hint="Search channels"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="13sp"
+                android:inputType="text" />
+
+            <LinearLayout
+                android:id="@+id/featuredCard"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:background="@drawable/featured_bg">
+
+                <ImageView
+                    android:id="@+id/featuredLogo"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Featured channel logo" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FEATURED LIVE"
+                        android:textColor="@color/mint"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.12" />
+
+                    <TextView
+                        android:id="@+id/featuredName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="Loading..."
+                        android:textColor="@color/text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/featuredSub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:text="Tap to watch"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/featuredPlay"
+                    style="@style/PlayerButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Watch"
+                    android:textColor="#062018"
+                    android:backgroundTint="@color/mint" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/chipsRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:id="@+id/recentTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Continue watching"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <HorizontalScrollView
+                android:id="@+id/recentScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/recentRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="6dp" />
+            </HorizontalScrollView>
+
+            <GridView
+                android:id="@+id/homeGrid"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="4dp"
+                android:numColumns="3"
+                android:horizontalSpacing="2dp"
+                android:verticalSpacing="2dp"
+                android:clipToPadding="false"
+                android:paddingBottom="12dp" />
+        </LinearLayout>
+</FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/controlsBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/navy_panel"
+        android:paddingTop="4dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:paddingHorizontal="4dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/prevButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Prev" />
+
+                <Button android:id="@+id/playPauseButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pause" />
+
+                <Button android:id="@+id/nextButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Next" />
+
+                <Button android:id="@+id/stopButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Stop" />
+
+                <Button android:id="@+id/channelsButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Channels" />
+
+                <Button android:id="@+id/dthButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Free India" />
+
+                <Button android:id="@+id/allButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" />
+
+                <Button android:id="@+id/genreButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Genre" />
+
+                <Button android:id="@+id/countryButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Country" />
+
+                <Button android:id="@+id/favoritesButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Favorites" />
+
+                <Button android:id="@+id/audioButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Audio" />
+
+                <Button android:id="@+id/subtitleButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Subs" />
+
+                <Button android:id="@+id/aspectButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fit" />
+
+                <Button android:id="@+id/timerButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Timer" />
+
+                <Button android:id="@+id/infoButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Info" />
+
+                <Button android:id="@+id/pipButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PiP" />
+
+                <Button android:id="@+id/settingsButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" />
+
+                <Button android:id="@+id/fullscreenButton" style="@style/PlayerButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Vol"
+                android:textColor="#888888"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/volumeBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="100" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/chatContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#0A0A0A">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:textColor="#9E9E9E"
+            android:textSize="12sp"
+            android:text="Tap Neo to talk to the assistant, or browse Genre and Country" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/navy_panel"
+        android:padding="4dp">
+
+        <Button android:id="@+id/tabStream" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:textColor="#062018" android:backgroundTint="@color/mint"
+            android:text="Home" />
+
+        <Button android:id="@+id/tabLive" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="Live" />
+
+        <Button android:id="@+id/tabGuide" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="Guide" />
+
+        <Button android:id="@+id/tabList" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="My List" />
+
+        <Button android:id="@+id/tabChat" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="Neo" />
+
+        <Button android:id="@+id/tabSettings" style="@style/PlayerButton"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="More" />
+    </LinearLayout>
+</LinearLayout>
