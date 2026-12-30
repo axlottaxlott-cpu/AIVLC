@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "2.0",
+  "versionCode": 3,
+  "versionName": "3.0",
   "apkUrl": "https://github.com/axlottaxlott-cpu/AIVLC/releases/download/latest/AIVLC.apk",
-  "notes": "Background audio and streaming AI."
+  "notes": "Built-in IPTV-org playlist and refreshed launcher icon."
 }
