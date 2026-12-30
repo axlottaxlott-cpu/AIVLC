@@ -23,6 +23,7 @@ data class Channel(
 
 object Playlists {
     private const val BASE = "https://iptv-org.github.io/iptv/"
+    private const val IPTV_ORG_INDEX_URL = "https://iptv-org.github.io/iptv/index.m3u"
     private const val TTL_MS = 6 * 60 * 60 * 1000L
     private val memory = HashMap<String, List<Channel>>()
 
@@ -106,7 +107,11 @@ object Playlists {
         return out
     }
 
-    fun load(ctx: Context, path: String): List<Channel> = loadFrom(ctx, path, "$BASE$path.m3u")
+    fun load(ctx: Context, path: String): List<Channel> = loadFrom(
+        ctx,
+        path,
+        if (path == "index") IPTV_ORG_INDEX_URL else "$BASE$path.m3u"
+    )
 
     @Synchronized
     fun loadFrom(ctx: Context, path: String, sourceUrl: String): List<Channel> {
