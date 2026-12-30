@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.aivlc"
         minSdk = 23
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
         buildConfigField("String", "UPDATE_VERSION_URL", "\"${System.getenv("AIVLC_VERSION_URL") ?: "https://raw.githubusercontent.com/axlottaxlott-cpu/AIVLC/main/version.json"}\"")
     }
 
