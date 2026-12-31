@@ -104,7 +104,7 @@ class AudioService : Service() {
                 .setState(PlaybackState.STATE_PLAYING, 0, 1f)
                 .build()
         )
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     private fun createChannel() {
