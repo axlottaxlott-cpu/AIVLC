@@ -433,7 +433,7 @@ class MainActivity : AppCompatActivity() {
     private fun loadSettings() {
         bufferMs = prefs.getInt("buffer2", 1000)
         hwDecoding = prefs.getBoolean("hw", true)
-        autoPlay = prefs.getBoolean("autoplay", true)
+        autoPlay = prefs.getBoolean("autoplay", false)
         maxRetries = prefs.getInt("retries", 3)
         keepScreenOn = prefs.getBoolean("keep_screen", true)
     }
