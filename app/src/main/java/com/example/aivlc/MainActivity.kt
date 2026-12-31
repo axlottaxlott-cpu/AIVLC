@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
 
     private var bufferMs = 1000
     private var hwDecoding = true
-    private var autoPlay = true
+    private var autoPlay = false
     private var maxRetries = 3
     private var keepScreenOn = true
     private var showDebug = false
@@ -419,6 +419,7 @@ class MainActivity : AppCompatActivity() {
     private fun recreatePlayer() {
         val resumeUrl = lastUrl
         mediaPlayer.stop()
+        AudioService.stop(applicationContext)
         mediaPlayer.detachViews()
         mediaPlayer.release()
         libVLC.release()
