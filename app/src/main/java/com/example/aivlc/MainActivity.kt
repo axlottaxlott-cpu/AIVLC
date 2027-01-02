@@ -435,7 +435,7 @@ class MainActivity : AppCompatActivity() {
         hwDecoding = prefs.getBoolean("hw", true)
         autoPlay = prefs.getBoolean("autoplay", false)
         maxRetries = prefs.getInt("retries", 3)
-        keepScreenOn = prefs.getBoolean("keep_screen", true)
+        keepScreenOn = prefs.getBoolean("keep_screen", false)
     }
 
     private fun applyKeepScreen() {
